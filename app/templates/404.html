@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white shadow rounded-lg">
+        <div class="px-6 py-12 text-center">
+            <div class="text-red-500 text-6xl font-bold mb-4">404</div>
+            <svg class="mx-auto h-12 w-12 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.563M15 6.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+            </svg>
+            <h2 class="mt-4 text-lg font-medium text-gray-900">Fournisseur non trouvé</h2>
+            <p class="mt-2 text-sm text-gray-500">
+                Le fournisseur que vous recherchez n'existe pas ou a été supprimé.
+            </p>
+            <div class="mt-6 space-x-4">
+                <a href="/suppliers" 
+                   class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                    Retourner au Dashboard
+                </a>
+                <a href="/suppliers/new" 
+                   class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                    Créer un Fournisseur
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

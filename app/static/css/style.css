@@ -1,0 +1,145 @@
+/* Supplementary styles for Suppliers Management App */
+
+/* Category Icons */
+.category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: #f3f4f6;
+  transition: all 0.2s ease;
+}
+
+.category-icon:hover {
+  transform: scale(1.05);
+}
+
+/* Category-specific colors */
+.category-meubles svg { color: #f59e0b; }
+.category-matières\.premières svg { color: #3b82f6; }
+.category-électronique svg { color: #8b5cf6; }
+.category-construction svg { color: #6b7280; }
+.category-services svg { color: #6366f1; }
+.category-quincaillerie svg { color: #f97316; }
+
+/* Status badges */
+.status-actif { background-color: #d1fae5; color: #065f46; }
+.status-inactif { background-color: #f3f4f6; color: #374151; }
+.status-suspendu { background-color: #fee2e2; color: #991b1b; }
+
+/* Supplier Cards */
+.supplier-card {
+  transition: all 0.3s ease;
+}
+
+.supplier-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Navigation hover effects */
+nav a {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #6366f1;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Print styles enhancements */
+@media print {
+  body { font-size: 12pt; }
+  .print-header { border-bottom: 2px solid #000; padding-bottom: 10px; }
+  .shadow { box-shadow: none; }
+  .bg-white { background-color: transparent; }
+  nav, footer, .print-hidden { display: none !important; }
+  
+  .tab-btn { display: none !important; }
+  .tab-content { display: block !important; page-break-inside: avoid; }
+  
+  h1, h2, h3 { color: #000; page-break-after: avoid; }
+  
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: small;
+  }
+}
+
+/* Responsive table improvements */
+@media (max-width: 640px) {
+  .mobile-stack {
+    display: block;
+  }
+  
+  .mobile-stack dt,
+  .mobile-stack dd {
+    width: 100% !important;
+    display: block !important;
+    margin-left: 0 !important;
+    margin-bottom: 8px;
+  }
+}
+
+/* Loading animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.supplier-card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Button focus states */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid transparent !important;
+  outline-offset: 2px !important;
+}
+
+/* Form validation states */
+input:invalid,
+select:invalid,
+textarea:invalid {
+  border-color: #ef4444;
+}
+
+input:valid,
+select:valid,
+textarea:valid {
+  border-color: #10b981;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
