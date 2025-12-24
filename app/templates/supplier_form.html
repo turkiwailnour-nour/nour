@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <h2 class="text-2xl font-bold text-gray-900">
+            {% if is_edit %}
+            Modifier le Fournisseur
+            {% else %}
+            Nouveau Fournisseur
+            {% endif %}
+        </h2>
+        <p class="mt-2 text-sm text-gray-600">
+            {% if is_edit %}
+            Modifiez les informations de {{ supplier.name }}
+            {% else %}
+            Ajoutez un nouveau fournisseur à votre base de données
+            {% endif %}
+        </p>
+    </div>
+
+    <!-- Form -->
+    <form id="supplier-form" action="#" method="POST" class="space-y-8">
+        <!-- Basic Information -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">Informations de Base</h3>
+            </div>
+            <div class="px-6 py-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+                            Nom du Fournisseur <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="name" id="name" required
+                               value="{% if supplier %}{{ supplier.name }}{% endif %}"
+                               class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <p class="mt-1 text-xs text-gray-500">Nom complet du fournisseur ou entreprise</p>
+                    </div>
+
+                    <div>
+                        <label for="category" class="block text-sm font-medium text-gray-700 mb-1">
+                            Catégorie <span class="text-red-500">*</span>
+                        </label>
+                        <select name="category" id="category" required
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            <option value="">Sélectionner une catégorie</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat }}" {% if supplier and supplier.category == cat %}selected{% endif %}>
+                                {{ cat|capitalize }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <p class="mt-1 text-xs text-gray-500">Type de produits/services fournis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">Informations de Contact</h3>
+            </div>
+            <div class="px-6 py-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="contact_person" class="block text-sm font-medium text-gray-700 mb-1">
+                            Personne de Contact <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="contact_person" id="contact_person" required
+                               value="{% if supplier %}{{ supplier.contact_person }}{% endif %}"
+                               class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <p class="mt-1 text-xs text-gray-500">Responsable principal du compte</p>
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">
+                            Téléphone <span class="text-red-500">*</span>
+                        </label>
+                        <input type="tel" name="phone" id="phone" required
+                               value="{% if supplier %}{{ supplier.phone }}{% endif %}"
+                               class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <p class="mt-1 text-xs text-gray-500">Numéro de téléphone principal</p>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+                            Email <span class="text-red-500">*</span>
+                        </label>
+                        <input type="email" name="email" id="email" required
+                               value="{% if supplier %}{{ supplier.email }}{% endif %}"
+                               class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <p class="mt-1 text-xs text-gray-500">Adresse email de contact professionnelle</p>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="address" class="block text-sm font-medium text-gray-700 mb-1">
+                            Adresse <span class="text-red-500">*</span>
+                        </label>
+                        <textarea name="address" id="address" required rows="3"
+                                  class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">{% if supplier %}{{ supplier.address }}{% endif %}</textarea>
+                        <p class="mt-1 text-xs text-gray-500">Adresse complète du siège social</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tax Information -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">Informations Fiscales</h3>
+            </div>
+            <div class="px-6 py-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="nif" class="block text-sm font-medium text-gray-700 mb-1">
+                            NIF (Numéro d'Identification Fiscale)
+                        </label>
+                        <input type="text" name="nif" id="nif"
+                               value="{% if supplier %}{{ supplier.nif }}{% endif %}"
+                               class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <p class="mt-1 text-xs text-gray-500">Numéro d'identification fiscale</p>
+                    </div>
+
+                    <div>
+                        <label for="rc" class="block text-sm font-medium text-gray-700 mb-1">
+                            RC (Registre de Commerce)
+                        </label>
+                        <input type="text" name="rc" id="rc"
+                               value="{% if supplier %}{{ supplier.rc }}{% endif %}"
+                               class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <p class="mt-1 text-xs text-gray-500">Numéro au registre de commerce</p>
+                    </div>
+
+                    <div>
+                        <label for="tax_id" class="block text-sm font-medium text-gray-700 mb-1">
+                            ID Fiscal
+                        </label>
+                        <input type="text" name="tax_id" id="tax_id"
+                               value="{% if supplier %}{{ supplier.tax_id }}{% endif %}"
+                               class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        <p class="mt-1 text-xs text-gray-500">Identifiant fiscal supplémentaire</p>
+                    </div>
+
+                    <div>
+                        <label for="payment_terms" class="block text-sm font-medium text-gray-700 mb-1">
+                            Conditions de Paiement
+                        </label>
+                        <select name="payment_terms" id="payment_terms"
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            <option value="15 jours" {% if supplier and supplier.payment_terms == '15 jours' %}selected{% endif %}>15 jours</option>
+                            <option value="30 jours" {% if not supplier or supplier.payment_terms == '30 jours' %}selected{% endif %}>30 jours</option>
+                            <option value="45 jours" {% if supplier and supplier.payment_terms == '45 jours' %}selected{% endif %}>45 jours</option>
+                            <option value="60 jours" {% if supplier and supplier.payment_terms == '60 jours' %}selected{% endif %}>60 jours</option>
+                            <option value="90 jours" {% if supplier and supplier.payment_terms == '90 jours' %}selected{% endif %}>90 jours</option>
+                            <option value="À réception" {% if supplier and supplier.payment_terms == 'À réception' %}selected{% endif %}>À réception</option>
+                        </select>
+                        <p class="mt-1 text-xs text-gray-500">Délai de paiement standard</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status and Notes -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-medium text-gray-900">Statut et Notes</h3>
+            </div>
+            <div class="px-6 py-4">
+                <div class="grid grid-cols-1 gap-6">
+                    <div>
+                        <label for="status" class="block text-sm font-medium text-gray-700 mb-1">
+                            Statut du Fournisseur
+                        </label>
+                        <select name="status" id="status"
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            <option value="actif" {% if not supplier or supplier.status == 'actif' %}selected{% endif %}>Actif</option>
+                            <option value="inactif" {% if supplier and supplier.status == 'inactif' %}selected{% endif %}>Inactif</option>
+                            <option value="suspendu" {% if supplier and supplier.status == 'suspendu' %}selected{% endif %}>Suspendu</option>
+                        </select>
+                        <p class="mt-1 text-xs text-gray-500">Statut actuel du fournisseur</p>
+                    </div>
+
+                    <div>
+                        <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">
+                            Notes
+                        </label>
+                        <textarea name="notes" id="notes" rows="4"
+                                  class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">{% if supplier %}{{ supplier.notes }}{% endif %}</textarea>
+                        <p class="mt-1 text-xs text-gray-500">Notes additionnelles sur le fournisseur</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="flex justify-end space-x-3">
+            <a href="/suppliers" 
+               class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                Annuler
+            </a>
+            <button type="submit" id="save-btn"
+                    class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                {% if is_edit %}
+                Mettre à jour
+                {% else %}
+                Créer
+                {% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('supplier-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Collect form data
+    const formData = new FormData(this);
+    const data = {};
+    
+    for (let [key, value] of formData.entries()) {
+        if (key === 'notes' && !value.trim()) {
+            data[key] = null;
+        } else if ((key === 'nif' || key === 'rc' || key === 'tax_id') && !value.trim()) {
+            data[key] = null;
+        } else {
+            data[key] = value;
+        }
+    }
+    
+    try {
+        const isEdit = {{ 'true' if is_edit else 'false' }};
+        const supplierId = '{{ supplier.id if supplier else '' }}';
+        
+        let url, method;
+        
+        if (isEdit && supplierId) {
+            url = `/api/suppliers/${supplierId}`;
+            method = 'PUT';
+        } else {
+            url = '/api/suppliers';
+            method = 'POST';
+        }
+        
+        const response = await fetch(url, {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+            const supplier = await response.json();
+            window.location.href = `/suppliers/${supplier.id}`;
+        } else {
+            const error = await response.json();
+            alert('Error: ' + error.detail);
+        }
+    } catch (error) {
+        alert('Une erreur s\'est produite: ' + error.message);
+    }
+});
+</script>
+{% endblock %}
